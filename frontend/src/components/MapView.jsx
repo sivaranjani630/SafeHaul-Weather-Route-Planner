@@ -95,10 +95,12 @@ export default function MapView({ result, selectedId, cpIndex, mode, hour, showH
   return (
     <MapContainer center={[39.5, -98.35]} zoom={4} className="map" preferCanvas>
       
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+      
+     <TileLayer
+      attribution='Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors'
+      url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+     />
+
       {routes.length > 0 && <FitBounds routes={routes} token={result.meta.departure + routes.map((r) => r.distance_mi).join()} />}
       <HeatLayer points={heatPoints} visible={showHeat} />
       <FocusPoint point={focus} />
